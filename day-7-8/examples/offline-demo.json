@@ -1,0 +1,451 @@
+{
+  "day7": {
+    "mode": "SIMULATED",
+    "lastSlot": [
+      {
+        "policy": "fifo",
+        "slots": [
+          {
+            "id": "later",
+            "admittedMs": 0,
+            "dueMs": 50000,
+            "afterDeadline": false
+          },
+          {
+            "id": "urgent",
+            "admittedMs": 20000,
+            "dueMs": 5000,
+            "afterDeadline": true
+          }
+        ],
+        "blocked": "MINUTE"
+      },
+      {
+        "policy": "deadline",
+        "slots": [
+          {
+            "id": "urgent",
+            "admittedMs": 0,
+            "dueMs": 5000,
+            "afterDeadline": false
+          },
+          {
+            "id": "later",
+            "admittedMs": 20000,
+            "dueMs": 50000,
+            "afterDeadline": false
+          }
+        ],
+        "blocked": "MINUTE"
+      }
+    ],
+    "owners": {
+      "first": "A-C1-first",
+      "refusal": 429,
+      "retryAfterSeconds": 6,
+      "at1ms": "B-C1",
+      "deferred": [
+        {
+          "id": "A-C1-retry",
+          "reason": "NOT_DUE",
+          "until": 1797584466000
+        },
+        {
+          "id": "A-read",
+          "reason": "COOLDOWN",
+          "until": 1797584466000
+        }
+      ],
+      "at5999ms": null,
+      "at6000ms": "A-C1-retry",
+      "retryMissedDeadline": true
+    }
+  },
+  "day8": {
+    "baseline": {
+      "mode": "SIMULATED",
+      "observedThrough": 1797584470000,
+      "requests": 48,
+      "expected": 3,
+      "verified": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "pending": [],
+      "protectedUnchanged": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "reviewUnchanged": [
+        "M7",
+        "M8"
+      ],
+      "manual": [
+        "M7",
+        "M8"
+      ],
+      "lateSentRecords": [],
+      "uncertainSentTime": [],
+      "unreviewed": [],
+      "newCampaigns": [],
+      "gaps": [],
+      "scopedEvidence": "COMPLETE",
+      "needsAttention": true,
+      "details": [
+        {
+          "id": "M1",
+          "owner": "A",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M2",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M3",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M4",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M5",
+          "owner": "B",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M6",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M7",
+          "owner": "B",
+          "group": "REVIEW",
+          "reasons": []
+        },
+        {
+          "id": "M8",
+          "owner": "A",
+          "group": "REVIEW",
+          "reasons": []
+        }
+      ]
+    },
+    "afterRecheck": {
+      "mode": "SIMULATED",
+      "observedThrough": 1797584470000,
+      "requests": 49,
+      "expected": 3,
+      "verified": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "pending": [],
+      "protectedUnchanged": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "reviewUnchanged": [
+        "M7",
+        "M8"
+      ],
+      "manual": [
+        "M7",
+        "M8"
+      ],
+      "lateSentRecords": [
+        "A/P1/S1"
+      ],
+      "uncertainSentTime": [],
+      "unreviewed": [
+        "A/P1/C2/M9"
+      ],
+      "newCampaigns": [],
+      "gaps": [],
+      "scopedEvidence": "HELD",
+      "needsAttention": true,
+      "details": [
+        {
+          "id": "M1",
+          "owner": "A",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M2",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M3",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M4",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M5",
+          "owner": "B",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M6",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M7",
+          "owner": "B",
+          "group": "REVIEW",
+          "reasons": []
+        },
+        {
+          "id": "M8",
+          "owner": "A",
+          "group": "REVIEW",
+          "reasons": []
+        }
+      ]
+    },
+    "pendingApproval": {
+      "mode": "SIMULATED",
+      "observedThrough": 1797584470000,
+      "requests": 48,
+      "expected": 3,
+      "verified": [
+        "M2",
+        "M3"
+      ],
+      "unresolved": [
+        "M1"
+      ],
+      "pending": [
+        "M1"
+      ],
+      "protectedUnchanged": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "reviewUnchanged": [
+        "M7",
+        "M8"
+      ],
+      "manual": [
+        "M7",
+        "M8"
+      ],
+      "lateSentRecords": [],
+      "uncertainSentTime": [],
+      "unreviewed": [],
+      "newCampaigns": [],
+      "gaps": [],
+      "scopedEvidence": "HELD",
+      "needsAttention": true,
+      "details": [
+        {
+          "id": "M1",
+          "owner": "A",
+          "group": "TARGET",
+          "reasons": [
+            "APPROVAL_REQUIRED"
+          ]
+        },
+        {
+          "id": "M2",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M3",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M4",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M5",
+          "owner": "B",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M6",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M7",
+          "owner": "B",
+          "group": "REVIEW",
+          "reasons": []
+        },
+        {
+          "id": "M8",
+          "owner": "A",
+          "group": "REVIEW",
+          "reasons": []
+        }
+      ]
+    },
+    "lostAccess": {
+      "mode": "SIMULATED",
+      "observedThrough": 1797584470000,
+      "requests": 29,
+      "expected": 3,
+      "verified": [
+        "M1"
+      ],
+      "unresolved": [
+        "M2",
+        "M3"
+      ],
+      "pending": [],
+      "protectedUnchanged": [
+        "M4",
+        "M6"
+      ],
+      "reviewUnchanged": [
+        "M8"
+      ],
+      "manual": [
+        "M7",
+        "M8"
+      ],
+      "lateSentRecords": [],
+      "uncertainSentTime": [],
+      "unreviewed": [],
+      "newCampaigns": [],
+      "gaps": [
+        "r1/B//inventory/AUTH_REQUIRED",
+        "r1/B/E2/approval_required/AUTH_REQUIRED",
+        "r1/B/E2/inventory/MISSING_CAMPAIGN",
+        "r1/B/E2/leads/AUTH_REQUIRED",
+        "r1/B/E2/scheduled/AUTH_REQUIRED",
+        "r1/B/E2/sent/AUTH_REQUIRED",
+        "r1/B/P2/approval_required/AUTH_REQUIRED",
+        "r1/B/P2/inventory/MISSING_CAMPAIGN",
+        "r1/B/P2/leads/AUTH_REQUIRED",
+        "r1/B/P2/scheduled/AUTH_REQUIRED",
+        "r1/B/P2/sent/AUTH_REQUIRED",
+        "r2/B//inventory/AUTH_REQUIRED",
+        "r2/B/E2/approval_required/AUTH_REQUIRED",
+        "r2/B/E2/inventory/MISSING_CAMPAIGN",
+        "r2/B/E2/leads/AUTH_REQUIRED",
+        "r2/B/E2/scheduled/AUTH_REQUIRED",
+        "r2/B/E2/sent/AUTH_REQUIRED",
+        "r2/B/P2/approval_required/AUTH_REQUIRED",
+        "r2/B/P2/inventory/MISSING_CAMPAIGN",
+        "r2/B/P2/leads/AUTH_REQUIRED",
+        "r2/B/P2/scheduled/AUTH_REQUIRED",
+        "r2/B/P2/sent/AUTH_REQUIRED"
+      ],
+      "scopedEvidence": "HELD",
+      "needsAttention": true,
+      "details": [
+        {
+          "id": "M1",
+          "owner": "A",
+          "group": "TARGET",
+          "reasons": []
+        },
+        {
+          "id": "M2",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": [
+            "INCOMPLETE_APPROVAL_REQUIRED",
+            "INCOMPLETE_LEADS",
+            "INCOMPLETE_SCHEDULED",
+            "INCOMPLETE_SENT",
+            "INVENTORY_UNCERTAIN",
+            "MISSING_OR_MISMATCHED"
+          ]
+        },
+        {
+          "id": "M3",
+          "owner": "B",
+          "group": "TARGET",
+          "reasons": [
+            "INCOMPLETE_APPROVAL_REQUIRED",
+            "INCOMPLETE_LEADS",
+            "INCOMPLETE_SCHEDULED",
+            "INCOMPLETE_SENT",
+            "INVENTORY_UNCERTAIN",
+            "MISSING_OR_MISMATCHED"
+          ]
+        },
+        {
+          "id": "M4",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M5",
+          "owner": "B",
+          "group": "PRESERVE",
+          "reasons": [
+            "INCOMPLETE_LEADS",
+            "INVENTORY_UNCERTAIN",
+            "MISSING_OR_MISMATCHED"
+          ]
+        },
+        {
+          "id": "M6",
+          "owner": "A",
+          "group": "PRESERVE",
+          "reasons": []
+        },
+        {
+          "id": "M7",
+          "owner": "B",
+          "group": "REVIEW",
+          "reasons": [
+            "INCOMPLETE_LEADS",
+            "INVENTORY_UNCERTAIN",
+            "MISSING_OR_MISMATCHED"
+          ]
+        },
+        {
+          "id": "M8",
+          "owner": "A",
+          "group": "REVIEW",
+          "reasons": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "mode": "simulate",
+  "event": {"workspaceId":"lab","accountId":"ACME","opportunityId":"OP1","revision":7,"previousWon":false,"won":true},
+  "owners": ["A","B"],
+  "contacts": [
+    {"id":"C1","accountId":"ACME","match":"confirmed"},
+    {"id":"C2","accountId":"ACME","match":"confirmed"},
+    {"id":"C3","accountId":null,"match":"ambiguous"},
+    {"id":"C4","accountId":"OTHER","match":"confirmed"}
+  ],
+  "policy": [
+    {"id":"P1","owner":"A","purpose":"prospecting","approved":true},
+    {"id":"P2","owner":"B","purpose":"prospecting","approved":true},
+    {"id":"O1","owner":"A","purpose":"onboarding","approved":false},
+    {"id":"E2","owner":"B","purpose":"expansion","approved":false},
+    {"id":"X1","owner":"A","purpose":"mixed","approved":false}
+  ],
+  "baseline": [
+    {"id":"M1","owner":"A","campaignId":"P1","contactId":"C1","state":"active"},
+    {"id":"M2","owner":"B","campaignId":"P2","contactId":"C1","state":"active"},
+    {"id":"M3","owner":"B","campaignId":"P2","contactId":"C2","state":"active"},
+    {"id":"M4","owner":"A","campaignId":"O1","contactId":"C1","state":"active"},
+    {"id":"M5","owner":"B","campaignId":"E2","contactId":"C2","state":"active"},
+    {"id":"M6","owner":"A","campaignId":"P1","contactId":"C4","state":"active"},
+    {"id":"M7","owner":"B","campaignId":"P2","contactId":"C3","state":"active"},
+    {"id":"M8","owner":"A","campaignId":"X1","contactId":"C1","state":"active"}
+  ]
+}

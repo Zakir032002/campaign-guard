@@ -1,0 +1,21 @@
+{
+  "name": "campaign-guard-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12 <25" },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test checks/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "bridge": "node src/bridge.ts",
+    "replay": "node --disable-warning=ExperimentalWarning src/cli.ts replay",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli.ts demo",
+    "day3": "node --disable-warning=ExperimentalWarning src/cli.ts day3",
+    "day4": "node --disable-warning=ExperimentalWarning src/cli.ts day4",
+    "check": "npm run typecheck && npm test && npm run bridge && npm run day3 && npm run day4 && node checks/check-reports.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "workspaceId": "lab",
+  "orgId": "ORG1",
+  "accountId": "ACME",
+  "mappingVersion": "MAP1",
+  "policyVersion": "POL1",
+  "observedAt": "2026-12-18T09:00:00.000Z",
+  "exceptions": [],
+  "campaigns": [
+    {
+      "id": "P1",
+      "owner": "A",
+      "purpose": "prospecting",
+      "approved": true
+    },
+    {
+      "id": "P2",
+      "owner": "B",
+      "purpose": "prospecting",
+      "approved": true
+    },
+    {
+      "id": "O1",
+      "owner": "A",
+      "purpose": "onboarding",
+      "approved": false
+    },
+    {
+      "id": "E2",
+      "owner": "B",
+      "purpose": "expansion",
+      "approved": false
+    },
+    {
+      "id": "X1",
+      "owner": "A",
+      "purpose": "mixed",
+      "approved": false
+    }
+  ],
+  "links": [
+    {
+      "salesforceId": "S1",
+      "contactId": "C1",
+      "accountId": "ACME",
+      "authority": "manual",
+      "status": "current"
+    },
+    {
+      "salesforceId": "S2",
+      "contactId": "C2",
+      "accountId": "ACME",
+      "authority": "manual",
+      "status": "current"
+    },
+    {
+      "salesforceId": "S3",
+      "contactId": "C3",
+      "accountId": null,
+      "authority": "domain_only",
+      "status": "current"
+    },
+    {
+      "salesforceId": "S4",
+      "contactId": "C4",
+      "accountId": "OTHER",
+      "authority": "manual",
+      "status": "current"
+    }
+  ],
+  "owners": [
+    {
+      "owner": "A",
+      "observedAt": "2026-12-18T09:00:00.000Z",
+      "inventoryComplete": true,
+      "campaignIds": [
+        "P1",
+        "O1",
+        "X1"
+      ],
+      "pages": [
+        {
+          "token": null,
+          "next": null,
+          "members": [
+            {
+              "id": "M1",
+              "owner": "A",
+              "campaignId": "P1",
+              "contactId": "C1",
+              "state": "active"
+            },
+            {
+              "id": "M4",
+              "owner": "A",
+              "campaignId": "O1",
+              "contactId": "C1",
+              "state": "active"
+            },
+            {
+              "id": "M6",
+              "owner": "A",
+              "campaignId": "P1",
+              "contactId": "C4",
+              "state": "active"
+            },
+            {
+              "id": "M8",
+              "owner": "A",
+              "campaignId": "X1",
+              "contactId": "C1",
+              "state": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "B",
+      "observedAt": "2026-12-18T09:00:00.000Z",
+      "inventoryComplete": true,
+      "campaignIds": [
+        "P2",
+        "E2"
+      ],
+      "pages": [
+        {
+          "token": null,
+          "next": null,
+          "members": [
+            {
+              "id": "M2",
+              "owner": "B",
+              "campaignId": "P2",
+              "contactId": "C1",
+              "state": "active"
+            },
+            {
+              "id": "M3",
+              "owner": "B",
+              "campaignId": "P2",
+              "contactId": "C2",
+              "state": "active"
+            },
+            {
+              "id": "M5",
+              "owner": "B",
+              "campaignId": "E2",
+              "contactId": "C2",
+              "state": "active"
+            },
+            {
+              "id": "M7",
+              "owner": "B",
+              "campaignId": "P2",
+              "contactId": "C3",
+              "state": "active"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

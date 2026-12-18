@@ -1,0 +1,685 @@
+{
+  "source": "SIMULATED",
+  "nativeDecision": "UNKNOWN",
+  "day5": {
+    "healthy": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "VERIFIED_SCOPE",
+      "reviewedMemberships": 3,
+      "verified": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 3,
+        "accepted": 3,
+        "effects": 3,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": []
+      }
+    },
+    "missingOwner": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "PARTIAL",
+      "reviewedMemberships": 3,
+      "verified": [
+        "M1"
+      ],
+      "unresolved": [
+        "M2",
+        "M3"
+      ],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "HELD",
+          "reason": "OWNER_UNAVAILABLE",
+          "dispatchMarkers": 0
+        },
+        {
+          "owner": "B",
+          "phase": "HELD",
+          "reason": "OWNER_UNAVAILABLE",
+          "dispatchMarkers": 0
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 1,
+        "accepted": 1,
+        "effects": 1,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": []
+      }
+    },
+    "veto": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "VERIFIED_SCOPE",
+      "reviewedMemberships": 2,
+      "verified": [
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "protected": [
+        "M4",
+        "M5",
+        "M6",
+        "M9"
+      ],
+      "manualReview": [
+        "M1",
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 2,
+        "accepted": 2,
+        "effects": 2,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": []
+      }
+    },
+    "newPairMember": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "PARTIAL",
+      "reviewedMemberships": 3,
+      "verified": [
+        "M2",
+        "M3"
+      ],
+      "unresolved": [
+        "M1"
+      ],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "HELD",
+          "reason": "PAIR_DRIFT",
+          "dispatchMarkers": 0
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 2,
+        "accepted": 2,
+        "effects": 2,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [
+          "M9"
+        ],
+        "late": []
+      }
+    },
+    "reopen": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "PARTIAL",
+      "reviewedMemberships": 3,
+      "verified": [],
+      "unresolved": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "HELD",
+          "reason": "REVALIDATION_FAILED",
+          "dispatchMarkers": 0
+        },
+        {
+          "owner": "B",
+          "phase": "HELD",
+          "reason": "REVALIDATION_FAILED",
+          "dispatchMarkers": 0
+        },
+        {
+          "owner": "B",
+          "phase": "HELD",
+          "reason": "REVALIDATION_FAILED",
+          "dispatchMarkers": 0
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 0,
+        "accepted": 0,
+        "effects": 0,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": []
+      }
+    },
+    "late": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "PARTIAL",
+      "reviewedMemberships": 3,
+      "verified": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 3,
+        "accepted": 3,
+        "effects": 3,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": [
+          "M2"
+        ]
+      }
+    }
+  },
+  "day6": {
+    "accessRecovery": {
+      "blocked": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "PARTIAL",
+        "reviewedMemberships": 3,
+        "verified": [
+          "M1"
+        ],
+        "unresolved": [
+          "M2",
+          "M3"
+        ],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "HELD",
+            "reason": "OWNER_UNAVAILABLE",
+            "dispatchMarkers": 0
+          },
+          {
+            "owner": "B",
+            "phase": "HELD",
+            "reason": "OWNER_UNAVAILABLE",
+            "dispatchMarkers": 0
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 1,
+          "accepted": 1,
+          "effects": 1,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      },
+      "restored": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "VERIFIED_SCOPE",
+        "reviewedMemberships": 3,
+        "verified": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "unresolved": [],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 3,
+          "accepted": 3,
+          "effects": 3,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      }
+    },
+    "afterCommit": {
+      "exit": 86,
+      "before": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "PARTIAL",
+        "reviewedMemberships": 3,
+        "verified": [],
+        "unresolved": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "CHECK",
+            "reason": "DISPATCH_INTENT",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "READY",
+            "reason": "APPROVED",
+            "dispatchMarkers": 0
+          },
+          {
+            "owner": "B",
+            "phase": "READY",
+            "reason": "APPROVED",
+            "dispatchMarkers": 0
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 1,
+          "accepted": 1,
+          "effects": 1,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      },
+      "after": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "VERIFIED_SCOPE",
+        "reviewedMemberships": 3,
+        "verified": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "unresolved": [],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 3,
+          "accepted": 3,
+          "effects": 3,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      },
+      "firstBatchRequests": 1,
+      "firstBatchTrail": [
+        "READY",
+        "CLAIM_DISPATCH",
+        "DISPATCH_INTENT",
+        "CLAIM_READ",
+        "OBSERVED_STOPPED"
+      ]
+    },
+    "beforeCall": {
+      "exit": 85,
+      "before": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "PARTIAL",
+        "reviewedMemberships": 3,
+        "verified": [],
+        "unresolved": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "CHECK",
+            "reason": "DISPATCH_INTENT",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "READY",
+            "reason": "APPROVED",
+            "dispatchMarkers": 0
+          },
+          {
+            "owner": "B",
+            "phase": "READY",
+            "reason": "APPROVED",
+            "dispatchMarkers": 0
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 0,
+          "accepted": 0,
+          "effects": 0,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      },
+      "after": {
+        "source": "SIMULATED",
+        "nativeDecision": "UNKNOWN",
+        "status": "PARTIAL",
+        "reviewedMemberships": 3,
+        "verified": [
+          "M2",
+          "M3"
+        ],
+        "unresolved": [
+          "M1"
+        ],
+        "protected": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "manualReview": [
+          "M7",
+          "M8"
+        ],
+        "batches": [
+          {
+            "owner": "A",
+            "phase": "HELD",
+            "reason": "ACTIVE_OR_UNKNOWN",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          },
+          {
+            "owner": "B",
+            "phase": "VERIFIED",
+            "reason": "OBSERVED_STOPPED",
+            "dispatchMarkers": 1
+          }
+        ],
+        "fixtureAudit": {
+          "providerRequests": 2,
+          "accepted": 2,
+          "effects": 2,
+          "unintended": [],
+          "missingControls": [],
+          "unplanned": [],
+          "late": []
+        }
+      },
+      "firstBatchRequests": 0,
+      "firstBatchTrail": [
+        "READY",
+        "CLAIM_DISPATCH",
+        "DISPATCH_INTENT",
+        "CLAIM_READ",
+        "ACTIVE_OR_UNKNOWN"
+      ]
+    },
+    "lostResponse": {
+      "source": "SIMULATED",
+      "nativeDecision": "UNKNOWN",
+      "status": "VERIFIED_SCOPE",
+      "reviewedMemberships": 3,
+      "verified": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "unresolved": [],
+      "protected": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "manualReview": [
+        "M7",
+        "M8"
+      ],
+      "batches": [
+        {
+          "owner": "A",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        },
+        {
+          "owner": "B",
+          "phase": "VERIFIED",
+          "reason": "OBSERVED_STOPPED",
+          "dispatchMarkers": 1
+        }
+      ],
+      "fixtureAudit": {
+        "providerRequests": 3,
+        "accepted": 3,
+        "effects": 3,
+        "unintended": [],
+        "missingControls": [],
+        "unplanned": [],
+        "late": []
+      }
+    }
+  }
+}

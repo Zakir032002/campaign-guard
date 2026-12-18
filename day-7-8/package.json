@@ -1,0 +1,20 @@
+{
+  "name": "campaign-guard-days-7-8",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test checks/*.test.mjs",
+    "day7": "node --disable-warning=ExperimentalWarning src/project-cli.ts day7",
+    "day8": "node --disable-warning=ExperimentalWarning src/project-cli.ts day8",
+    "demo": "node --disable-warning=ExperimentalWarning src/project-cli.ts all",
+    "bridge": "node checks/bridge.mjs",
+    "check": "npm run typecheck && npm test && node --disable-warning=ExperimentalWarning checks/replay.mjs && npm run bridge && npm run day7 && npm run day8 && node checks/check-reports.mjs",
+    "reference": "node --disable-warning=ExperimentalWarning src/demo.ts all",
+    "typecheck": "node ../day-3-4/node_modules/typescript/bin/tsc --noEmit",
+    "test:reference": "node --disable-warning=ExperimentalWarning --test checks/budget.test.mjs checks/evidence.test.mjs checks/timing.test.mjs && node --disable-warning=ExperimentalWarning checks/replay.mjs"
+  }
+}

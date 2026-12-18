@@ -1,0 +1,21 @@
+{
+  "name": "campaign-guard-days-5-6",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test checks/*.test.mjs",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli.ts demo",
+    "day5": "node --disable-warning=ExperimentalWarning src/cli.ts day5",
+    "day6": "node --disable-warning=ExperimentalWarning src/cli.ts day6",
+    "bridge": "node --disable-warning=ExperimentalWarning checks/bridge.mjs",
+    "check": "npm run typecheck && npm test && npm run bridge && npm run day5 && npm run day6 && node checks/check-reports.mjs",
+    "session": "node --disable-warning=ExperimentalWarning src/cli.ts session",
+    "reference": "node --disable-warning=ExperimentalWarning src/demo.ts all",
+    "test:reference": "node --disable-warning=ExperimentalWarning --test checks/day5.test.mjs checks/day6.test.mjs",
+    "typecheck": "node ../day-3-4/node_modules/typescript/bin/tsc --noEmit"
+  }
+}

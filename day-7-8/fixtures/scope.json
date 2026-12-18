@@ -1,0 +1,134 @@
+{
+  "workspaceId": "lab",
+  "orgId": "ORG1",
+  "mappingVersion": "MAP1",
+  "policyVersion": "POL1",
+  "observedAt": "2026-12-18T09:00:00.000Z",
+  "owners": [
+    {
+      "id": "A",
+      "complete": true
+    },
+    {
+      "id": "B",
+      "complete": true
+    }
+  ],
+  "links": [
+    {
+      "sfContactId": "S1",
+      "fuseContactId": "C1",
+      "accountId": "ACME",
+      "evidence": "manual"
+    },
+    {
+      "sfContactId": "S2",
+      "fuseContactId": "C2",
+      "accountId": "ACME",
+      "evidence": "manual"
+    },
+    {
+      "sfContactId": "S3",
+      "fuseContactId": "C3",
+      "accountId": null,
+      "evidence": "domain_only"
+    },
+    {
+      "sfContactId": "S4",
+      "fuseContactId": "C4",
+      "accountId": "OTHER",
+      "evidence": "manual"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "P1",
+      "owner": "A",
+      "purpose": "prospecting",
+      "approved": true
+    },
+    {
+      "id": "P2",
+      "owner": "B",
+      "purpose": "prospecting",
+      "approved": true
+    },
+    {
+      "id": "O1",
+      "owner": "A",
+      "purpose": "onboarding",
+      "approved": false
+    },
+    {
+      "id": "E2",
+      "owner": "B",
+      "purpose": "expansion",
+      "approved": false
+    },
+    {
+      "id": "X1",
+      "owner": "A",
+      "purpose": "mixed",
+      "approved": false
+    }
+  ],
+  "members": [
+    {
+      "id": "M1",
+      "owner": "A",
+      "campaignId": "P1",
+      "contactId": "C1",
+      "state": "active"
+    },
+    {
+      "id": "M2",
+      "owner": "B",
+      "campaignId": "P2",
+      "contactId": "C1",
+      "state": "active"
+    },
+    {
+      "id": "M3",
+      "owner": "B",
+      "campaignId": "P2",
+      "contactId": "C2",
+      "state": "active"
+    },
+    {
+      "id": "M4",
+      "owner": "A",
+      "campaignId": "O1",
+      "contactId": "C1",
+      "state": "active"
+    },
+    {
+      "id": "M5",
+      "owner": "B",
+      "campaignId": "E2",
+      "contactId": "C2",
+      "state": "active"
+    },
+    {
+      "id": "M6",
+      "owner": "A",
+      "campaignId": "P1",
+      "contactId": "C4",
+      "state": "active"
+    },
+    {
+      "id": "M7",
+      "owner": "B",
+      "campaignId": "P2",
+      "contactId": "C3",
+      "state": "active"
+    },
+    {
+      "id": "M8",
+      "owner": "A",
+      "campaignId": "X1",
+      "contactId": "C1",
+      "state": "active"
+    }
+  ],
+  "exceptions": []
+}

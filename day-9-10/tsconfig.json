@@ -1,0 +1,5 @@
+{
+  "extends": "../day-3-4/tsconfig.json",
+  "compilerOptions": {"typeRoots":["../day-3-4/node_modules/@types"]},
+  "include": ["src/**/*.ts", "lab/project-experiments.ts"]
+}

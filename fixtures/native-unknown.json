@@ -1,0 +1,12 @@
+{
+  "source": "UNTESTED",
+  "reviewed": false,
+  "isolated": false,
+  "healthy": {
+    "ref": null, "valid": false, "effect": "UNKNOWN", "reporting": "UNKNOWN"
+  },
+  "outage": {
+    "ref": null, "valid": false, "effect": "UNKNOWN", "reporting": "UNKNOWN",
+    "nativeLossProven": false
+  }
+}

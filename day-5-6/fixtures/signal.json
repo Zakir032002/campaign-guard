@@ -1,0 +1,11 @@
+{
+  "workspaceId": "lab",
+  "accountId": "ACME",
+  "opportunityId": "OP1",
+  "revision": 7,
+  "previousWon": false,
+  "won": true,
+  "orgId": "ORG1",
+  "previousAccountId": "ACME",
+  "deliveryId": "E7"
+}

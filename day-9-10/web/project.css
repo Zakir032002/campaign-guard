@@ -1,0 +1,40 @@
+:root {--ink:#142e3d; --green:#006754; --amber:#fff1e2}
+body {background:#f3f6f7}
+header {background:#102936}
+.brand-icon {display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #7db6ad;border-radius:8px;color:#b6f0de;font-size:12px;letter-spacing:0;margin-right:8px}
+.skip {position:fixed;left:8px;top:8px;transform:translateY(-150%);z-index:20;padding:8px;background:#fff;color:#142e3d}
+.skip:focus {transform:none}
+h1,h2,td,.scope,.notice {overflow-wrap:anywhere}
+header .bar {min-height:68px}
+.scope {padding:13px 15px;margin:16px 0 13px;border-left:3px solid #65a69b;border-radius:0 7px 7px 0;background:#e7eff0;color:#344f5f;font-size:13px}
+.sections {display:grid;gap:14px}
+.sections .panel {margin:0}
+h2+table,h2+.scroll,h2+p {margin-top:12px}
+h3+ul, .notice+ul {margin:8px 0}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+.cards .panel {padding:13px 16px}
+.cards p {font-size:13px}
+.cards strong {display:block;font-size:23px}
+.notice {margin:12px 0;padding:12px 15px;border:1px solid #c4d7d9;border-radius:8px;background:#eaf3f3}
+.notice.warn {background:#fff2dd;border-color:#e1bb82}
+.notice.red {background:#ffeae5;border-color:#df9b89}
+label>select {margin-left:6px}
+td details {padding:0}
+td details p {max-width:42ch}
+.hint {margin:10px 0}
+.filters {display:flex;flex-wrap:wrap;gap:8px}
+.filters select {max-width:100%}
+.ledger .scroll {max-height:540px}
+.ledger th {position:sticky;top:0}
+#shown {font-size:13px;font-weight:normal}
+[data-tour-compact] .only-full {display:none}
+body.touring .hero {padding-bottom:0}
+@media(max-width:640px) {
+  .filters label {width:100%;display:flex;justify-content:space-between;align-items:center}
+  .cards {grid-template-columns:1fr 1fr;gap:7px}
+  .cards .panel {padding:9px}
+  .bar nav button {min-height:44px}
+  .scope {font-size:12px}
+  .ledger .scroll {max-height:420px}
+}
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after{scroll-behavior:auto!important;animation:none!important}}

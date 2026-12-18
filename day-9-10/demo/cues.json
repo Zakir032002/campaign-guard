@@ -1,0 +1,14 @@
+[
+  [0,0,0,"The missing enrollment","All 42 reviewed enrollments stopped. A 43rd joined after the snapshot and stayed active."],
+  [8,0,1,"Control run","Without that change, both strategies cover the same 42. The cache uses 35 stop attempts, direct batching 70."],
+  [16,0,0,"Change one fact","Add C1 to R1-033 before dispatch. Direct batching reaches the new enrollment. The cached list misses it."],
+  [24,0,2,"Move the timing","Add the same enrollment after dispatch. Both strategies miss it. A fresh scan matters either way."],
+  [31,0,3,"Test the downside","Give a protected enrollment the same contact and campaign. Both unguarded plans stop it. Hold that pair."],
+  [39,1,0,"Separate recovery run","A simulated deal closes. Five owners have 42 eligible enrollments. Fifteen stay protected and one identity needs review."],
+  [47,1,1,"Crash after commit","The worker exits with code 86 after the effect commits. Without a receipt, the stop still needs verification."],
+  [54,1,2,"Recover from disk","The replacement checks the uncertain stop. It verifies 34 enrollments. Owner R5 still has eight unresolved."],
+  [61,1,3,"Keep the incident","During the outage, a queued step leaves in the simulation. Record the incident even if access returns."],
+  [68,1,4,"Restore access","All 42 reviewed enrollments now read stopped. The late record and identity review remain visible."],
+  [75,2,0,"Two-owner pilot","A separate two-sweep replay verifies three targets and discovers M9. The original review stays frozen."],
+  [83,2,1,"Question for Fuse","How does your current workflow surface pending approvals and new enrollments after a deal closes?"]
+]

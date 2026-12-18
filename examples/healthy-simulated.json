@@ -1,0 +1,100 @@
+{
+  "kind": "healthy",
+  "ref": "T-1",
+  "source": "SIMULATED",
+  "reviewed": false,
+  "isolated": false,
+  "baselineComplete": false,
+  "triggerObserved": false,
+  "readbackComplete": false,
+  "windowComplete": false,
+  "nativeLossProven": false,
+  "operatorViewComplete": false,
+  "attributionConfirmed": false,
+  "actorConfirmed": false,
+  "negativeControl": "unknown",
+  "utc": {
+    "start": null,
+    "transition": null,
+    "execution": null,
+    "end": null
+  },
+  "eventRef": null,
+  "runRef": null,
+  "recovery": "untested",
+  "restoration": "untested",
+  "rows": [
+    {
+      "member": "M1",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M2",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M3",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M4",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M5",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M6",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M7",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    },
+    {
+      "member": "M8",
+      "before": "unknown",
+      "after": "unknown",
+      "pending": null,
+      "late": null,
+      "visible": "unknown",
+      "controlQueueChanged": null
+    }
+  ]
+}

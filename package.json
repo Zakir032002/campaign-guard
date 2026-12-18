@@ -1,0 +1,16 @@
+{
+  "name":"campaign-guard",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24.12 <25"},
+  "scripts":{
+    "check:kit":"node --test checks/kit.test.mjs",
+    "acceptance":"node --test checks/acceptance.test.mjs",
+    "test":"npm run check:kit && npm run acceptance && node --test checks/milestone.test.mjs",
+    "demo":"node src/demo.ts",
+    "day1":"node src/cli.ts day1",
+    "day2":"node src/cli.ts day2",
+    "check":"npm test && npm run day1 && npm run day2 && node checks/check-reports.mjs"
+  }
+}

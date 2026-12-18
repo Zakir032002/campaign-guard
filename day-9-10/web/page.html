@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Campaign Guard | Operator replay</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="31" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#7ae2c5" d="M16 1 30 6V16Q29 26 16 33Q3 26 2 16V6Z"/><path d="m9 16 5 5 10-11" stroke="#102e38" stroke-width="3" fill="none"/></svg>Campaign Guard</div>
+<span class="flag">OFFLINE SIMULATION</span>
+<nav aria-label="Evidence views">
+<button data-view="0">Coverage test</button><button data-view="1">Recovery replay</button><button data-view="2">Pilot evidence</button>
+</nav>
+<button id="play">▶ Tour · 90s</button><button id="export">Save JSON ↓</button>
+</div></header>
+<main class="wrap" id="content"><noscript>Enable JavaScript to view this offline report.</noscript></main>
+<aside id="tour" hidden aria-label="Guided replay">
+<div class="wrap tourline"><div><div id="chapter"></div><div id="words" aria-live="polite"></div></div>
+<div id="buttons"><button id="prev" aria-label="Previous scene">←</button><button id="pause">Pause</button><button id="next" aria-label="Next scene">→</button><button id="end">Exit</button></div></div>
+<div id="track"><i id="elapsed"></i></div></aside>
+<footer class="wrap">Independent engineering demo for Fuse AI <span>•</span> Synthetic records only <span>•</span> No live access</footer>
+<script id="evidence" type="application/json">/*REPORT*/</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Campaign Guard | Operator evidence</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to evidence</a>
+<header><div class="wrap bar">
+<div class="brand"><span class="brand-icon" aria-hidden="true">CG</span>Campaign Guard</div>
+<span class="flag">Local simulation</span>
+<nav aria-label="Evidence views">
+<button data-view="0">Coverage test</button><button data-view="1">Recovery replay</button><button data-view="2">Pilot evidence</button>
+</nav>
+<button id="play">Tour · 90s</button><button id="export">Save JSON</button>
+</div></header>
+<main class="wrap" id="content" tabindex="-1"><p role="status">Loading the saved evidence…</p><noscript>JavaScript is needed to inspect the saved report.</noscript></main>
+<aside id="tour" hidden aria-label="Guided replay">
+<div class="wrap tourline"><div>
+<div id="chapter"></div><div id="words" aria-live="polite"></div></div>
+<div id="buttons"><button id="prev" aria-label="Previous scene">←</button><button id="pause">Pause</button><button id="next" aria-label="Next scene">→</button><button id="end">Exit</button></div></div>
+<div id="track"><i id="elapsed"></i></div>
+</aside>
+<footer class="wrap">Offline operator evidence · No provider actions · Native capability unknown</footer>
+<script id="evidence" type="application/json">/*REPORT*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
