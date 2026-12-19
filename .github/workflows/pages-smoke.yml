@@ -1,0 +1,120 @@
+name: Public release browser smoke
+on:
+  push:
+    branches: [verify/public-release]
+
+permissions: {}
+
+jobs:
+  signed-out-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      DASHBOARD_URL: https://zakir032002.github.io/campaign-guard/
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Exercise the published dashboard and video without signing in
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SMOKE_CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -x "$SMOKE_CHROME"
+          cd "$RUNNER_TEMP"
+          mkdir campaign-pages-smoke
+          cd campaign-pages-smoke
+          npm install --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+          node --input-type=module <<'JS'
+          import {strict as assert} from 'node:assert'
+          import {readFile} from 'node:fs/promises'
+          import {chromium} from 'playwright-core'
+
+          const base = new URL(process.env.DASHBOARD_URL)
+          const movie = new URL('walkthrough.mp4', base)
+          const browser = await chromium.launch({
+            executablePath: process.env.SMOKE_CHROME,
+            headless: true,
+            args: ['--disable-background-networking', '--autoplay-policy=no-user-gesture-required']
+          })
+          try {
+            const session = await browser.newContext({
+              acceptDownloads: true, viewport: {width: 1440, height: 900}
+            })
+            assert.deepEqual(await session.cookies(), [])
+            const publicRequests = new Set()
+            const requestErrors = []
+            await session.route('**/*', async route => {
+              const url = new URL(route.request().url())
+              if (url.origin !== base.origin) return route.abort()
+              const headers = await route.request().allHeaders()
+              if (headers.authorization || headers.cookie) {
+                requestErrors.push('Authentication header sent to the public host')
+                return route.abort()
+              }
+              publicRequests.add(url.href)
+              return route.continue()
+            })
+
+            const dashboard = await session.newPage()
+            dashboard.on('pageerror', error => requestErrors.push(error.message))
+            const response = await dashboard.goto(base.href, {waitUntil: 'domcontentloaded'})
+            assert.equal(response.status(), 200)
+            assert.equal(response.url(), base.href)
+            assert.match(await dashboard.locator('h1').textContent(), /42 reviewed stops.*1 eligible/)
+
+            await dashboard.locator('[data-view="1"]').click()
+            await dashboard.locator('#owner').selectOption('R5')
+            await dashboard.locator('#group').selectOption('open')
+            assert.match(await dashboard.locator('#shown').textContent(), /8 \/ 58/)
+            assert.match(await dashboard.locator('.cards').textContent(), /34 \/ 42/)
+            await dashboard.locator('[data-stage="4"]').click()
+            await dashboard.locator('#group').selectOption('late')
+            assert.equal(await dashboard.locator('.ledger tbody td').first().textContent(), 'L51')
+
+            const downloading = dashboard.waitForEvent('download')
+            await dashboard.locator('#export').click()
+            const download = await downloading
+            assert.equal(download.suggestedFilename(), 'campaign-guard-evidence.json')
+            const exportData = JSON.parse(await readFile(await download.path(), 'utf8'))
+            assert.equal(exportData.source, 'SIMULATED')
+            assert.equal(exportData.native, 'UNKNOWN')
+
+            await dashboard.setViewportSize({width: 390, height: 844})
+            await dashboard.locator('[data-view="2"]').click()
+            assert.ok(await dashboard.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+            assert.match(await dashboard.locator('#content').textContent(), /M9/)
+            await dashboard.locator('#play').click()
+            await dashboard.locator('#pause').click()
+            const cues = new Set()
+            for (let i = 0; i < 12; i++) {
+              cues.add(await dashboard.locator('#chapter').textContent())
+              if (i < 11) await dashboard.locator('#next').click()
+            }
+            assert.equal(cues.size, 12)
+            await dashboard.keyboard.press('Escape')
+            assert.equal(await dashboard.locator('#tour').isHidden(), true)
+
+            const player = await session.newPage()
+            player.on('pageerror', error => requestErrors.push(error.message))
+            const videoResponse = await player.goto(movie.href, {waitUntil: 'domcontentloaded'})
+            assert.ok([200, 206].includes(videoResponse.status()))
+            assert.equal(videoResponse.url(), movie.href)
+            assert.match(videoResponse.headers()['content-type'], /^video\/mp4(?:;|$)/i)
+            await player.locator('video').evaluate(async video => {
+              video.muted = true
+              await video.play()
+            })
+            await player.waitForFunction(() => document.querySelector('video')?.currentTime > 0.4)
+            const duration = await player.locator('video').evaluate(video => video.duration)
+            assert.ok(Math.abs(duration - 90) < 0.05)
+            assert.ok(publicRequests.has(base.href) && publicRequests.has(movie.href))
+            assert.deepEqual(requestErrors, [])
+
+            console.log('Signed-out dashboard: HTTP 200, filters, JSON export, mobile layout, and 12 tour scenes passed.')
+            console.log('Signed-out video: public MP4 response, playback advanced, duration 90 seconds.')
+          } finally {
+            await browser.close()
+          }
+          JS
