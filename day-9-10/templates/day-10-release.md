@@ -20,10 +20,10 @@ The local checks exercised the supplied reference assertions and the actual proj
 | Days 3–4 | 24 | 0 |
 | Days 5–6 | 62 | 0 |
 | Days 7–8 | 80 | 0 |
-| Days 9–10, with 12 new integration tests | 57 | 0 |
-| Total | 281 | 0 |
+| Days 9–10, including seven release regressions | 64 | 0 |
+| Total | 288 | 0 |
 
-All four bridges and the four configured TypeScript checks passed. The root package has no separate static check. The repository has no configured lint task. The clean reproduction used Node 24.22.3, the pinned compiler installed with `npm --prefix day-3-4 ci --offline --ignore-scripts --no-audit --no-fund`, and the five `check` commands in the README. Allow about three to four minutes in this environment for those checks, reference regeneration and a project capture rebuilt twice. This is wall time for local verification.
+All four bridges and four TypeScript checks passed. The seven added tests reproduced failures in stop receipt timing, read receipt timing, stale and delayed requests, expired quota charges, and newly discovered campaign activity. All seven passed after the fixes. The clean release run used Node 24.22.3 and `bash scripts/verify-release.sh release` after installing the pinned development dependencies. GitHub Actions passed on the reviewed main commit, `221978cd2ff84da83c5dd8b50d8b0af5bc3142cd`. [Verified release run](https://github.com/Zakir032002/campaign-guard/actions/runs/50482552733)
 
 | Deliberate regression in a disposable copy | Observed assertion failure |
 | --- | --- |

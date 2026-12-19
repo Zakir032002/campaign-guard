@@ -20,6 +20,8 @@ Open `day-9-10/.local/operator.html` and choose **Tour · 90s**. The report runs
 
 ## Verify the release
 
+The verified release passed **288 runtime tests with zero failures or skips**, along with all four TypeScript checks and four integration bridges. [GitHub Actions release run](https://github.com/Zakir032002/campaign-guard/actions/runs/50482552733)
+
 Run `bash scripts/verify-release.sh demo` to build the dashboard and compare two reports from the same capture. This check needs only Node and Bash. To run all five packages on Linux, install the locked development tools and use a working Chromium or Google Chrome executable.
 
 ```sh
