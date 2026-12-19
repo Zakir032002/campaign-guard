@@ -1,6 +1,10 @@
 # Day 10 release handoff
 
-**LOCAL_READY for the offline simulator.** Native Fuse capability and customer demand remain UNKNOWN. Salesforce and Fuse live validation remain UNTESTED. The sprint ends with evidence for a technical discussion. It confers no authority to act on campaigns.
+**PUBLIC_READY for the synthetic demo.** Native Fuse capability and customer demand remain UNKNOWN. Salesforce and Fuse live validation remain UNTESTED. The sprint ends with evidence for a technical discussion. It confers no authority to act on campaigns.
+
+[Interactive demo](https://zakir032002.github.io/campaign-guard/) · [90-second walkthrough](https://zakir032002.github.io/campaign-guard/walkthrough.mp4)
+
+The deployment workflow downloaded both public files without authentication and matched their SHA-256 hashes to the reviewed build. An independent signed-out Chromium run checked filters, JSON export, the mobile layout, all 12 tour scenes, and video playback. [Deployment](https://github.com/Zakir032002/campaign-guard/actions/runs/50491024202) · [Browser verification](https://github.com/Zakir032002/campaign-guard/actions/runs/50491285199)
 
 ## Recovery and demonstration
 
@@ -39,4 +43,4 @@ A new member can appear after final validation, and an independent provider can 
 
 The project reader is scoped to the known simulator fixture. Local receipt hashes and checksum manifests detect binding and replay errors. They do not provide signatures or data-plane attestation against an operator who controls the capture. A crash between output writes can produce a transient mixed set of files, so verify the manifest when exchanging them. Firefox, Safari, live authorization, Salesforce delivery and Fuse request semantics were outside this release check.
 
-Ask an authorized Fuse engineer to review the effect boundary and readback assumptions. In any separately approved read-only investigation, establish what owner-scoped evidence, queue history and enrollment discovery the real integration can expose. The draft request remains unsent. There is no rollout, job deployment or post-sprint work in this release.
+Ask an authorized Fuse engineer to review the effect boundary and readback assumptions. In any separately approved read-only investigation, establish what owner-scoped evidence, queue history and enrollment discovery the real integration can expose. The draft request remains unsent. The public deployment contains only the synthetic dashboard and recording.
