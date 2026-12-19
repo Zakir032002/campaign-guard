@@ -80,7 +80,15 @@ export async function reconcileCase(kind:'healthy'|'lostAccess'|'pendingApproval
         }
         if(i===2&&kind==='sibling')
           lab.project.db.add({id:'M9',owner:'A',contactId:'C1',campaignId:'P1',state:'active'})
-        if(i===2&&kind==='newCampaign')lab.newCampaign('NEW','A')
+        if(i===2&&kind==='newCampaign'){
+          lab.newCampaign('NEW','A')
+          // The operator demonstration follows a known contact into a newly
+          // discovered campaign. Leave the original Day 8 replay unchanged.
+          if(options.capture){
+            lab.project.db.add({id:'M9',owner:'A',contactId:'C1',campaignId:'NEW',state:'active'})
+            lab.addEvent('S9','A','NEW','C1','sent',WIN+1000)
+          }
+        }
         lab.scan.begin(s,name,clock.at,horizon)
         await walkSweep(lab,s,name,worker,horizon,options.fault)
         if(options.capture)packets.push(lab.scan.packet(s,name))

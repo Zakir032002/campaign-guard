@@ -19,7 +19,8 @@ export type Surface=keyof typeof limits
 export type Request={owner:string,surface:Surface,attempt:string,background?:boolean,scope?:{workspace:string,run:string,operation:string,task?:readonly (string|number)[]}}
 export type Headers={limit?:unknown,remaining?:unknown,reset?:unknown,retryAfter?:unknown}
 type Window={used:number,end:number,cap:number|null,capEnd:number}
-type Pool={seen:number,windows:Window[],pause:number,headerVersion?:number}
+type StartWindow={used:number,end:number}
+type Pool={seen:number,windows:Window[],pause:number,headerVersion?:number,starts?:StartWindow[]}
 const empty=():Window=>({used:0,end:0,cap:null,capEnd:0})
 const integer=(x:unknown)=>Number.isSafeInteger(x)&&Number(x)>=0
 const seconds=(s:unknown)=>typeof s==='string'&&/^\d+$/.test(s)&&integer(Number(s))?Number(s):null
@@ -60,6 +61,7 @@ export function budget(filename=':memory:'){
   const load=db.prepare('SELECT value FROM pools WHERE id=?')
   const store=db.prepare('INSERT OR REPLACE INTO pools VALUES(?,?)')
   const issued=db.prepare('SELECT pool,replied FROM permits WHERE id=?')
+  const recentStarts=db.prepare('SELECT count(*) AS used, min(started) AS first FROM permits WHERE pool=? AND started>?')
   function lock<T>(r:Request,when:Clock,fn:(p:Pool,id:string,now:number)=>T):T{
     const id=key(r)
     return atomic(db,()=>{
@@ -124,9 +126,13 @@ export function budget(filename=':memory:'){
       }
       // A response describes ONE binding window. No response increases capacity.
       const w=p.windows[i]
+      // Keep possible concurrent requests charged for one full binding period.
+      // A delayed reply may describe the window at dispatch, so anchor to that
+      // request rather than the time we received its headers.
       const reservedAfter=r.scope?Number(db.prepare(`SELECT count(*) AS n FROM permits
-        WHERE pool=? AND id<>? AND (rowid>(SELECT rowid FROM permits WHERE id=?) OR replied=0)`)
-        .get(id,r.attempt,r.attempt)?.n):0
+        WHERE pool=? AND id<>? AND (rowid>(SELECT rowid FROM permits WHERE id=?) OR replied=0)
+          AND COALESCE(started,at)>(SELECT COALESCE(started,at) FROM permits WHERE id=?)-?`)
+        .get(id,r.attempt,r.attempt,r.attempt,periods[i])?.n):0
       p.headerVersion=(p.headerVersion??0)+1
       w.cap=Math.min(w.cap??Infinity,Math.max(0,left-reservedAfter))
       w.capEnd=Math.max(w.capEnd,now+Math.max(1,reset)*1000)
@@ -137,13 +143,33 @@ export function budget(filename=':memory:'){
     return lock(r,when,(p,id,now)=>{
       if(allowed&&!allowed(now))return {ok:false,reason:'NO_AUTHORITY',until:null}
       if(p.pause>now)return {ok:false,reason:'COOLDOWN',until:p.pause}
-      const reserved=db.prepare('SELECT header_version,scope FROM permits WHERE id=? AND pool=?').get(r.attempt,id)
+      const reserved=db.prepare('SELECT header_version,scope,at FROM permits WHERE id=? AND pool=? AND started IS NULL AND replied=0').get(r.attempt,id)
       if(!reserved||reserved.scope!==(r.scope?JSON.stringify(r.scope):null))
         return {ok:false,reason:'INVALID_PERMIT',until:null}
       if(r.scope&&Number(reserved.header_version??0)!==(p.headerVersion??0))
         return {ok:false,reason:'STALE_HEADER_PERMIT',until:Math.max(now+1,...p.windows.map(w=>w.cap!==null&&w.cap===0?w.capEnd:0))}
+      // refresh() may already have opened a different minute or day. Refuse
+      // old reservations even when a fresh permit has just reset the counters.
+      if(typeof reserved.at!=='number'||p.windows.some((w,i)=>!w.end||Number(reserved.at)<w.end-periods[i]))
+        return {ok:false,reason:'STALE_WINDOW_PERMIT',until:now+1}
+      // Reservations can precede transport. Meter first-use windows at the
+      // actual start as well, under the same SQLite write lock.
+      const starts=p.starts??=periods.map(period=>{
+        // Older pools already recorded individual starts. Charge a conservative
+        // window from those entries the first time the new counter is used.
+        const recent=recentStarts.get(id,now-period)
+        return {used:Number(recent?.used??0),end:typeof recent?.first==='number'?recent.first+period:0}
+      })
+      const pad=r.background?2:0
+      for(const [i,w] of starts.entries()){
+        if(now>=w.end)continue
+        if(limits[r.surface][i]-w.used<=pad)
+          return {ok:false,reason:i?'DAY':'MINUTE',until:w.end}
+      }
       const changed=db.prepare('UPDATE permits SET started=? WHERE id=? AND pool=? AND started IS NULL AND replied=0')
         .run(now,r.attempt,id).changes
+      if(changed===1)p.starts=starts.map((w,i)=>now>=w.end?
+        {used:1,end:now+periods[i]}:{used:w.used+1,end:w.end})
       return {ok:changed===1,reason:changed===1?'STARTED':'INVALID_PERMIT',until:null}
     })
   }

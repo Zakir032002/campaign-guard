@@ -50,7 +50,7 @@ const array=(v:unknown,max=2048):unknown[]=>{
 const scopeKey=(o:string,c:string,b:string)=>[o,c,b].join('/')
 const buckets=['inventory','leads','scheduled','approval_required','sent'] as const
 const reasons=new Set(['AUTH_REQUIRED','UNREADABLE','BAD_PAGINATION','BAD_ROW_OR_DUPLICATE','STALE_OR_WRONG_SCOPE',
-  'RATE_LIMITED','NO_AUTHORITY','COOLDOWN','INVALID_PERMIT','STALE_HEADER_PERMIT','ALREADY_RESERVED'])
+  'RATE_LIMITED','NO_AUTHORITY','COOLDOWN','INVALID_PERMIT','STALE_HEADER_PERMIT','STALE_WINDOW_PERMIT','ALREADY_RESERVED'])
 const responses=new Set(['ACCEPTED','AMBIGUOUS_IO','AMBIGUOUS_RESPONSE','AUTH_REQUIRED','INVALID_CAMPAIGN',
   'INVALID_REQUEST','NO_MATCH','RATE_LIMITED','UNKNOWN_404'])
 const fixtureReview=()=>{
@@ -155,7 +155,8 @@ function decodeRound(input:unknown,s:Scope,traffic:ReturnType<typeof decodeAudit
     const page=sanitize(p,query,record.started,record.finished)
     const receipt=traffic.requests.find(r=>r.owner===query.owner&&r.operation===query.bucket&&
       r.task.slice(0,4).join('/')===[round,query.campaign,generation,query.page].join('/')&&
-      r.at>=Number(record.started)&&r.at<=page.asOf&&r.response===200)
+      r.at>=Number(record.started)&&r.at<=page.asOf&&r.response===200&&r.elapsed!==null&&
+      r.at+r.elapsed>=page.asOf&&r.at+r.elapsed<=Number(record.finished))
     demand(receipt&&!matchedRequests.has(receipt.ref),'PAGE_WITHOUT_MATCHING_RECEIPT')
     matchedRequests.add(receipt.ref)
     const seen=byGroup.get(group)??[]
@@ -269,7 +270,7 @@ export function projectPilot(input:unknown,kind:string){
   const r=evidence(scope,[a,b],plan,q)
   const reported=object(raw.results)
   for(const key of ['verified','unresolved','protectedUnchanged','reviewUnchanged','pending','manual','unreviewed',
-    'newCampaigns','lateSentRecords','uncertainSentTime','scopedEvidence','expected','needsAttention','gaps'] as const)
+    'newCampaigns','unreviewedActivity','lateSentRecords','uncertainSentTime','scopedEvidence','expected','needsAttention','gaps'] as const)
     demand(same(reported[key],r[key]),'CONTRADICTORY_DAY8_TOTALS')
   demand(same(reported.details,r.details),'CONTRADICTORY_DAY8_DETAILS')
 

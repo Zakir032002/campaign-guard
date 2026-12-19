@@ -28,10 +28,14 @@ export function evidence(scope:Scope,rounds:Round[],plan:Plan,queue:Pick<Queue,'
     if(row.group!=='TARGET')return facts
     const job=plan.jobs.find(j=>j.pairs.some(p=>p.members.includes(row.id)))
     const attempt=attempts.filter(a=>a.id===job?.id).at(-1)
-    const lower=attempt?.response==='ACCEPTED'?Number(attempt.reply_at):
-      attempt?Number(attempt.marked_at)+LEASE:Infinity
+    // Outbox attempts store replied_at. Only the quota ledger calls it reply_at.
+    const receipt=attempt?.replied_at
+    const marked=attempt?.marked_at
+    const validMark=typeof marked==='number'&&Number.isSafeInteger(marked)&&marked>=scope.fence
+    const lower=!validMark?Infinity:attempt?.response!=='ACCEPTED'?marked+LEASE:
+      typeof receipt==='number'&&Number.isSafeInteger(receipt)&&receipt>=marked?receipt:Infinity
     const reasons=new Set(row.reasons)
-    if(!attempt)reasons.add('NO_DISPATCH_BOUNDARY')
+    if(!Number.isSafeInteger(lower))reasons.add('NO_DISPATCH_BOUNDARY')
     if(attempt&&['NO_MATCH','INVALID_CAMPAIGN','UNKNOWN_404','AUTH_REQUIRED','INVALID_REQUEST','RATE_LIMITED']
       .includes(String(attempt.response)))reasons.add('STOP_REFUSED_'+String(attempt.response))
     if(attempt&&rounds.some(p=>p.start<lower))reasons.add('OBSERVATION_BEFORE_BOUNDARY')
@@ -56,8 +60,10 @@ export function evidence(scope:Scope,rounds:Round[],plan:Plan,queue:Pick<Queue,'
 
 function unreviewedActivity(scope:Scope,extras:string[],passes:Sweep[]){
   const reviewed=scope.members.filter(m=>scope.targets.includes(m.id))
-  const potential=new Set(extras.map(key=>key.split('/')).filter(([o,c,contact])=>
-    reviewed.some(m=>m.contactId===contact)&&reviewed.some(m=>m.owner===o&&m.campaignId===c))
+  // A newly discovered campaign has no reviewed campaign row. Keep activity
+  // for known contacts visible, without assigning campaign purpose or authority.
+  const potential=new Set(extras.map(key=>key.split('/')).filter(([, ,contact])=>
+    reviewed.some(m=>m.contactId===contact))
     .map(([o,c,contact])=>ident(o,c,contact)))
   const records=new Set<string>()
   for(const pass of passes)for(const [group,rows] of pass.rows){

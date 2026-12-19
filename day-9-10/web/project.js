@@ -107,14 +107,16 @@ function pilot(){
     option('pilot',model.pilot.map(x=>names[x.kind]))+
     (p.incident?notice('Safety incident. Freeze further releases and investigate the changed control.','red'):'')+
     cards([['Reviewed verified',p.expected?p.verified+' / '+p.expected:'No targets'],['Unresolved',p.unresolved],
-      ['Protected unchanged',p.protected],['Manual review open',p.manual],['Late sent records',p.late.length]])+
+      ['Protected unchanged',p.protected],['Manual review open',p.manual],['Reviewed late records',p.late.length]])+
     '<div class="grid">'+panel('Owner status',table(['Owner','Verified / reviewed','Access','Unobserved controls','Last successful read'],
       p.owners.map(o=>[o.owner,o.verified+' / '+o.expected,words(o.access),o.protectedUnobserved,when(o.last)])))+
     panel('Current coverage',tag(p.scopedCoverage,p.scopedCoverage==='HELD'?'warn':'')+
       notice('Unreviewed discoveries '+p.discoveries.length+' · Incomplete groups '+p.gaps.length)+
       (p.discoveries.length?table(['Enrollment','First observation'],p.discoveries.map(d=>[d.key,when(d.firstObserved)])):'')+
-      '<h3>Late sent history</h3><p>'+e(p.late.length?p.late.join(', ')+' remains in history. Recipient delivery is unverified.':
-        'No late sent record was observed in the available pages.')+'</p>'+
+      '<h3>Post-win sent history</h3><p>'+e(p.late.length?'Reviewed activity includes '+p.late.join(', ')+'.':
+        'No post-win sent records were observed for reviewed targets.')+'</p>'+
+      (p.activity.length?notice('Unreviewed activity for known contacts includes '+p.activity.join(', ')+'. Check campaign purpose before taking action.'):'')+
+      '<p class="hint">A sent record does not confirm recipient delivery.</p>'+
       '<p class="hint">'+e(p.traffic.requests.length+' provider requests · '+p.traffic.permits+' permits · '+p.traffic.unused+' unused')+'</p>')+'</div>'+
     '<section class="panel ledger only-full">'+filters(p.owners.map(o=>o.owner),matched.length,rows.length)+
     tbody(['Enrollment','Owner','Campaign','Contact','Disposition','Investigation'],matched.map(r=>
@@ -135,7 +137,7 @@ function pilot(){
       (p.lateRecords.length?'<details><summary>Late record observations</summary>'+
         table(['Sent record','Round','Page receipt','Sent time','Observed time'],p.lateRecords.flatMap(event=>
           event.records.map(r=>[event.key,r.round,r.ref,when(r.sentAt),iso(r.asOf)])))+'</details>':'')+
-      '<details><summary>Incomplete groups and uncertain history</summary><p>'+e([...p.gaps,...p.timingUnknown,...p.activity,...p.newCampaigns].join(' · ')||'None observed')+'</p></details>')+'</div>'
+      '<details><summary>Incomplete groups and uncertain history</summary><p>'+e([...p.gaps,...p.timingUnknown,...p.newCampaigns].join(' · ')||'None observed')+'</p></details>')+'</div>'
 }
 
 function render(){

@@ -1,4 +1,35 @@
-# Campaign Guard | Days 1 and 2
+# Campaign Guard
+
+**A simulation of what happens to scheduled outreach after a Salesforce win.** In the five-owner experiment, all 42 reviewed enrollments stopped. A 43rd enrollment arrived before dispatch and stayed active. The dashboard shows when a fresh lookup helps and when even that lookup is too early.
+
+## Run the final demo
+
+Use Node.js 24.12 or later on 24.x. Run this from the repository root.
+
+```sh
+npm --prefix day-9-10 run demo
+```
+
+Open `day-9-10/.local/operator.html` and choose **Tour · 90s**. The report runs offline with synthetic data. It needs no credentials.
+
+- **Coverage test** compares four scenarios in a five-owner simulation where the scorer can see every enrollment.
+- **Recovery replay** shows how the simulated loss of one owner’s access affects the verified count.
+- **Pilot evidence** follows the integrated two-owner worker. Inspect the second sweep and pending approval cases. Total account coverage remains unknown.
+
+[Demo details and checks](day-9-10/README.md) · [Release notes and limitations](day-9-10/templates/day-10-release.md)
+
+## Verify the release
+
+Run `bash scripts/verify-release.sh demo` to build the dashboard and compare two reports from the same capture. This check needs only Node and Bash. To run all five packages on Linux, install the locked development tools and use a working Chromium or Google Chrome executable.
+
+```sh
+npm --prefix day-3-4 ci --include=dev --ignore-scripts --no-audit --no-fund
+bash scripts/verify-release.sh check
+```
+
+Run `bash scripts/verify-release.sh release` for the full check plus a 90-second walkthrough. This step also needs FFmpeg with libx264 and ffprobe. The movie and its manifest stay under `day-9-10/.local/`. The GitHub Actions workflow only publishes on a manual Pages request for an explicitly reviewed main commit.
+
+## Days 1 and 2
 
 An offline engineering milestone for selective stops when a Salesforce opportunity is won. The simulator tests stop coverage and independent verification for two campaign owners. The native Fuse decision is **UNKNOWN** pending authorized observations.
 
