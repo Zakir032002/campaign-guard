@@ -19,23 +19,36 @@ if [[ "$mode" != demo ]]; then
     echo 'Install the pinned toolchain with npm --prefix day-3-4 ci --include=dev --ignore-scripts --no-audit --no-fund' >&2
     exit 1
   }
-  # The repository launches a binary literally named chromium. Test the real
-  # executable, since a distribution can leave a launcher with a missing target.
-  if ! chromium --version 2>/dev/null; then
-    found=''
-    for bin in google-chrome-stable google-chrome chromium-browser; do
-      if command -v "$bin" >/dev/null && "$bin" --version >/dev/null 2>&1; then
-        found=$(command -v "$bin")
-        break
-      fi
-    done
-    [[ -n "$found" ]] || { echo 'No working Chromium or Chrome binary. Browser verification is incomplete.' >&2; exit 1; }
-    export CAMPAIGN_GUARD_CHROME="$found"
-    printf '%s\n' '#!/usr/bin/env bash' 'exec "$CAMPAIGN_GUARD_CHROME" "$@"' > "$work/chromium"
-    chmod 700 "$work/chromium"
-    export PATH="$work:$PATH"
-    chromium --version
-  fi
+  # A launcher can report its version while its DevTools pipe never starts.
+  # Probe the same browser entry point used by the tests and recorder.
+  printf '%s\n' '#!/usr/bin/env bash' 'exec "$CAMPAIGN_GUARD_CHROME" "$@"' > "$work/chromium"
+  chmod 700 "$work/chromium"
+  browser_bin=''
+  for candidate in "${CAMPAIGN_GUARD_CHROME:-}" chromium google-chrome google-chrome-stable chromium-browser; do
+    [[ -n "$candidate" ]] || continue
+    found=$(command -v "$candidate") || continue
+    [[ -x "$found" ]] || continue
+    if PATH="$work:$PATH" CAMPAIGN_GUARD_CHROME="$found" node --input-type=module >"$work/browser-probe.log" 2>&1 <<'JS'
+import assert from 'node:assert/strict'
+import {browser} from './day-9-10/lab/browser.mjs'
+const app=await browser()
+try {
+  assert.equal(await app.evaluate('6 * 7'),42)
+} finally {
+  await app.close()
+}
+JS
+    then
+      browser_bin="$found"
+      break
+    fi
+    printf 'Browser startup failed for %s\n' "$found" >&2
+    cat "$work/browser-probe.log" >&2
+  done
+  [[ -n "$browser_bin" ]] || { echo 'No working Chromium or Chrome binary. Browser verification is incomplete.' >&2; exit 1; }
+  export CAMPAIGN_GUARD_CHROME="$browser_bin"
+  export PATH="$work:$PATH"
+  "$browser_bin" --version
   if [[ "$mode" == release ]]; then
     ffmpeg -version >/dev/null
     ffprobe -version >/dev/null

@@ -22,6 +22,8 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      CAMPAIGN_GUARD_CHROME: google-chrome
     outputs:
       dashboard_sha256: ${{ steps.bundle.outputs.dashboard_sha256 }}
       video_sha256: ${{ steps.bundle.outputs.video_sha256 }}
