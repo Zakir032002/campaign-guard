@@ -22,6 +22,9 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      dashboard_sha256: ${{ steps.bundle.outputs.dashboard_sha256 }}
+      video_sha256: ${{ steps.bundle.outputs.video_sha256 }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -43,6 +46,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: bash scripts/verify-release.sh check
       - name: Verify, record and stage two synthetic files
+        id: bundle
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
@@ -54,7 +58,10 @@ jobs:
           mkdir "$RUNNER_TEMP/guard-public"
           install -m 0644 day-9-10/.local/operator.html "$RUNNER_TEMP/guard-public/index.html"
           install -m 0644 day-9-10/.local/Campaign-Guard-Walkthrough.mp4 "$RUNNER_TEMP/guard-public/walkthrough.mp4"
-          (cd "$RUNNER_TEMP/guard-public" && sha256sum index.html walkthrough.mp4)
+          cd "$RUNNER_TEMP/guard-public"
+          sha256sum index.html walkthrough.mp4
+          printf 'dashboard_sha256=%s\n' "$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          printf 'video_sha256=%s\n' "$(sha256sum walkthrough.mp4 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Save preview for manual review
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
@@ -83,6 +90,39 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  check-public:
+    name: Verify public demo and video
+    needs: [verify, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions: {}
+    env:
+      SITE: ${{ needs.publish.outputs.page_url }}
+      DASHBOARD_SHA256: ${{ needs.verify.outputs.dashboard_sha256 }}
+      VIDEO_SHA256: ${{ needs.verify.outputs.video_sha256 }}
+    steps:
+      - name: Fetch both public URLs without authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SITE" == https://* ]]
+          [[ "$DASHBOARD_SHA256" =~ ^[a-f0-9]{64}$ && "$VIDEO_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          site="${SITE%/}/"
+          cd "$RUNNER_TEMP"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 20 "$site" -o index.html &&
+               curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 20 "${site}walkthrough.mp4" -o walkthrough.mp4 &&
+               printf '%s  index.html\n%s  walkthrough.mp4\n' "$DASHBOARD_SHA256" "$VIDEO_SHA256" | sha256sum --check --status; then
+              printf 'Verified dashboard %s\nVerified video %swalkthrough.mp4\n' "$site" "$site"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'The public files did not match the verified build.' >&2
+          exit 1
