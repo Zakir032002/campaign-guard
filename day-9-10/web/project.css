@@ -26,9 +26,13 @@ td details p {max-width:42ch}
 .filters select {max-width:100%}
 .ledger .scroll {max-height:540px}
 .ledger th {position:sticky;top:0}
+.owner-status td:nth-child(3) {white-space:nowrap}
 #shown {font-size:13px;font-weight:normal}
 [data-tour-compact] .only-full {display:none}
 body.touring .hero {padding-bottom:0}
+@media(min-width:1280px) {
+  .opts [data-pilot] {padding-inline:9px}
+}
 @media(max-width:640px) {
   .filters label {width:100%;display:flex;justify-content:space-between;align-items:center}
   .cards {grid-template-columns:1fr 1fr;gap:7px}

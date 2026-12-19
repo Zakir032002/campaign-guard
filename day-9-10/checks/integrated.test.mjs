@@ -240,6 +240,9 @@ test('Chromium filters and exports on desktop/mobile without dispatch, including
         assert.ok(await app.evaluate('document.documentElement.scrollWidth<=innerWidth'))
       }
       assert.match(await app.evaluate('document.querySelector("#content").textContent'),/M9/)
+      await click(app,'[data-pilot="8"]')
+      assert.match(await app.evaluate('document.querySelector(".grid").textContent'),/A\/NEW\/S9/)
+      assert.equal(await app.evaluate('getComputedStyle(document.querySelector(".owner-status tbody td:nth-child(3)")).whiteSpace'),'nowrap')
       await click(app,'[data-pilot="6"]')
       assert.match(await app.evaluate('document.querySelector("#content").textContent'),/Safety incident/)
       await click(app,'[data-pilot="2"]')

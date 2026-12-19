@@ -109,7 +109,7 @@ function pilot(){
     cards([['Reviewed verified',p.expected?p.verified+' / '+p.expected:'No targets'],['Unresolved',p.unresolved],
       ['Protected unchanged',p.protected],['Manual review open',p.manual],['Reviewed late records',p.late.length]])+
     '<div class="grid">'+panel('Owner status',table(['Owner','Verified / reviewed','Access','Unobserved controls','Last successful read'],
-      p.owners.map(o=>[o.owner,o.verified+' / '+o.expected,words(o.access),o.protectedUnobserved,when(o.last)])))+
+      p.owners.map(o=>[o.owner,o.verified+' / '+o.expected,words(o.access),o.protectedUnobserved,when(o.last)])),'owner-status')+
     panel('Current coverage',tag(p.scopedCoverage,p.scopedCoverage==='HELD'?'warn':'')+
       notice('Unreviewed discoveries '+p.discoveries.length+' · Incomplete groups '+p.gaps.length)+
       (p.discoveries.length?table(['Enrollment','First observation'],p.discoveries.map(d=>[d.key,when(d.firstObserved)])):'')+
