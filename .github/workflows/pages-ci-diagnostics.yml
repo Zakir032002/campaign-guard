@@ -1,0 +1,36 @@
+name: Read release CI failure details
+on:
+  push:
+    branches: [verify/public-release]
+
+permissions:
+  actions: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Extract release failure lines
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for job in 155795063120 155795772861; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" >"$RUNNER_TEMP/campaign-$job.log"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+          folder = Path(os.environ["RUNNER_TEMP"])
+          patterns = re.compile(r'✖|AssertionError|Error:|ERR_|Recording held|Verified the recording|\bffmpeg\b|Process completed with exit code|CANCELLED|timeout', re.I)
+          for path in sorted(folder.glob("campaign-*.log")):
+              lines = [line.split("Z ", 1)[-1].strip() for line in path.read_text(errors="replace").splitlines()]
+              matches = [line[:400] for line in lines if patterns.search(line)][-12:]
+              lines = [line[:320] for line in lines if line.strip()][-20:]
+              selected = "\n".join(matches + ["Final job lines"] + lines)
+              selected = selected.replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::notice title=Release build {path.stem}::{selected}")
+          PY
