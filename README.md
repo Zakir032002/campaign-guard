@@ -2,6 +2,8 @@
 
 **A simulation of what happens to scheduled outreach after a Salesforce win.** In the five-owner experiment, all 42 reviewed enrollments stopped. A 43rd enrollment arrived before dispatch and stayed active. The dashboard shows when a fresh lookup helps and when even that lookup is too early.
 
+[**Open the interactive demo**](https://zakir032002.github.io/campaign-guard/) · [**Watch the 90-second walkthrough**](https://zakir032002.github.io/campaign-guard/walkthrough.mp4)
+
 ## Run the final demo
 
 Use Node.js 24.12 or later on 24.x. Run this from the repository root.
@@ -19,6 +21,8 @@ Open `day-9-10/.local/operator.html` and choose **Tour · 90s**. The report runs
 [Demo details and checks](day-9-10/README.md) · [Release notes and limitations](day-9-10/templates/day-10-release.md)
 
 ## Verify the release
+
+The verified release passed **288 runtime tests with zero failures or skips**, along with all four TypeScript checks and four integration bridges. [GitHub Actions release run](https://github.com/Zakir032002/campaign-guard/actions/runs/50482552733)
 
 Run `bash scripts/verify-release.sh demo` to build the dashboard and compare two reports from the same capture. This check needs only Node and Bash. To run all five packages on Linux, install the locked development tools and use a working Chromium or Google Chrome executable.
 
